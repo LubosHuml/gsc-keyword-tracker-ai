@@ -8,8 +8,7 @@
             "title": "GSC Service Account JSON Content",
             "type": "string",
             "description": "Paste the complete content of your Google Cloud Service Account JSON key file. Ensure this service account email is added as a user to your GSC property.",
-            "editor": "textarea",
-            "placeholder": "{\n  \"type\": \"service_account\",\n  \"project_id\": \"your-project-id\",\n  \"private_key_id\": \"...\",\n  \"private_key\": \"-----BEGIN PRIVATE KEY-----\\n...\",\n  \"client_email\": \"...\"\n}"
+            "editor": "textarea"
         },
         "gsc_site_url": {
             "title": "Search Console Site Property URL",
