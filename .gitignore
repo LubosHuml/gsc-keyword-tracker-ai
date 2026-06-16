@@ -1,0 +1,23 @@
+# API Keys and Credentials
+.env
+token.json
+*.db
+*secret*.json
+*key*.json
+*credential*.json
+intense-pixel-*.json
+
+# Python virtual environments and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+
+# Editor and OS metadata
+.DS_Store
+.idea/
+.vscode/
+Thumbs.db

@@ -1,0 +1,7 @@
+{
+    "actorSpecification": 1,
+    "name": "gsc-keyword-tracker-ai",
+    "title": "GSC Keyword Tracker, Alerts & AI Analyst",
+    "version": "1.0.0",
+    "dockerfile": "./Dockerfile"
+}

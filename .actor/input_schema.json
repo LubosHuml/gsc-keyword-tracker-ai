@@ -1,0 +1,129 @@
+{
+    "title": "GSC Keyword Tracker & AI Alerting",
+    "description": "Tracks keyword changes from Google Search Console, calculates week-over-week differences, sends email alerts for position shifts of +/- 3, and generates AI keyword recommendations.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "gsc_service_account_json": {
+            "title": "GSC Service Account JSON Content",
+            "type": "string",
+            "description": "Paste the content of your Google Cloud Service Account JSON key file. Ensure this service account email is added as a user to your GSC property.",
+            "editor": "textarea",
+            "prefill": "{\n  \"type\": \"service_account\",\n  ...\n}"
+        },
+        "gsc_site_url": {
+            "title": "Search Console Site Property URL",
+            "type": "string",
+            "description": "The exact GSC site property URL (e.g., https://www.example.com/ or sc-domain:example.com)",
+            "editor": "textfield",
+            "prefill": "https://www.example.com/"
+        },
+        "days_to_sync": {
+            "title": "Days of GSC data to analyze",
+            "type": "integer",
+            "description": "Number of historical days to pull from GSC. Recommended: 30 days.",
+            "default": 30,
+            "minimum": 7,
+            "maximum": 90
+        },
+        "tracked_keywords": {
+            "title": "Tracked Keywords List",
+            "type": "array",
+            "description": "Keywords you want to track for position alerts (+/- 3 changes). Enter one keyword per item.",
+            "editor": "stringList",
+            "prefill": ["example keyword", "buy lingerie"]
+        },
+        "recipient_emails": {
+            "title": "Alert Recipient Email(s)",
+            "type": "array",
+            "description": "List of email addresses to receive position alerts.",
+            "editor": "stringList",
+            "prefill": ["admin@example.com"]
+        },
+        "smtp_server": {
+            "title": "SMTP Server Address",
+            "type": "string",
+            "description": "SMTP server for sending alerts (e.g., smtp.gmail.com).",
+            "editor": "textfield",
+            "prefill": "smtp.gmail.com"
+        },
+        "smtp_port": {
+            "title": "SMTP Port",
+            "type": "integer",
+            "description": "SMTP port (e.g., 587 for TLS, 465 for SSL).",
+            "default": 587
+        },
+        "smtp_username": {
+            "title": "SMTP Username",
+            "type": "string",
+            "description": "Your SMTP login email or username.",
+            "editor": "textfield"
+        },
+        "smtp_password": {
+            "title": "SMTP Password",
+            "type": "string",
+            "description": "Your SMTP password or App Password.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "email_sender": {
+            "title": "Email Sender Address",
+            "type": "string",
+            "description": "Email address that alerts will be sent from.",
+            "editor": "textfield"
+        },
+        "openai_api_key": {
+            "title": "OpenAI API Key (Optional)",
+            "type": "string",
+            "description": "Optional OpenAI API key for generating AI recommendations.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "anthropic_api_key": {
+            "title": "Anthropic API Key (Optional)",
+            "type": "string",
+            "description": "Optional Anthropic API key for generating AI recommendations.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "run_ai_analysis": {
+            "title": "Enable AI Recommendations",
+            "type": "boolean",
+            "description": "If enabled, AI will cluster and analyze your GSC keywords.",
+            "default": true
+        },
+        "ai_analysis_type": {
+            "title": "AI Analysis Type",
+            "type": "string",
+            "description": "Choose the type of AI keyword grouping.",
+            "type": "string",
+            "default": "cluster",
+            "enum": ["cluster", "performance", "question"],
+            "enumTitles": [
+                "Clustering (Thematic groups)",
+                "Performance (Low-hanging fruits, CTR)",
+                "Questions (FAQ & Blog ideas)"
+            ]
+        },
+        "ai_provider": {
+            "title": "AI Provider",
+            "type": "string",
+            "description": "Select whether to use OpenAI or Anthropic.",
+            "default": "openai",
+            "enum": ["openai", "anthropic"],
+            "enumTitles": ["OpenAI GPT-4o", "Anthropic Claude 3.5"]
+        },
+        "language": {
+            "title": "Notification Language",
+            "type": "string",
+            "description": "Select language for email notifications and dataset outputs.",
+            "default": "cz",
+            "enum": ["cz", "en"],
+            "enumTitles": ["Čeština", "English"]
+        }
+    },
+    "required": [
+        "gsc_service_account_json",
+        "gsc_site_url"
+    ]
+}
